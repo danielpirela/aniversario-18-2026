@@ -16,7 +16,3 @@ npm-debug.log*
 .agents/
 .atl/
 
-# Asset de personaje con copyright (Marvel/Sony · LEGO) — no se distribuye.
-# La app lo usa en local; en el repo el loading cae a la figura por defecto.
-public/fotos/climber.png
-public/fotos/spiderman.png
