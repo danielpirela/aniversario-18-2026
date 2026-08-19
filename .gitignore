@@ -1,0 +1,22 @@
+# dependencias y build
+node_modules
+dist
+dist-ssr
+*.local
+
+# logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# tooling local
+.claude/settings.local.json
+.agents/
+.atl/
+
+# Asset de personaje con copyright (Marvel/Sony · LEGO) — no se distribuye.
+# La app lo usa en local; en el repo el loading cae a la figura por defecto.
+public/fotos/climber.png
+public/fotos/spiderman.png

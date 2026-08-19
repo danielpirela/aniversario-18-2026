@@ -1,0 +1,481 @@
+/* ============================================================
+   SECCIONES — layout sobre el sistema LEGO × Marvel
+============================================================ */
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(4.5rem, 9vw, 7rem) 1.2rem 3rem;
+  overflow: hidden;
+}
+.hero__cover-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem clamp(1rem, 4vw, 2.4rem);
+  z-index: 3;
+}
+.hero__issue {
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: var(--red);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 0.25rem 0.8rem;
+  box-shadow: inset 0 -5px 0 var(--red-side);
+}
+.hero__price {
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.6rem, 2vw, 1.1rem);
+  max-width: 900px;
+}
+.hero__glow {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: min(80vw, 640px);
+  height: min(80vw, 640px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 233, 140, 0.38) 32%,
+    transparent 66%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 82% at 50% 44%, transparent 50%, rgba(8, 28, 58, 0.5) 100%);
+}
+.hero__title {
+  display: grid;
+  gap: 0.02em;
+  font-size: clamp(3rem, 11vw, 6.4rem);
+}
+.hero__title-clip {
+  display: block;
+  overflow: hidden;
+  /* padding-top: aire para que el acento de la Ñ/É no se corte con el clip */
+  padding: 0.18em 0.06em 0;
+}
+.hero__title-line {
+  display: block;
+}
+.hero__title-line--red {
+  color: var(--red);
+}
+.hero__title-line--yellow {
+  color: var(--yellow);
+}
+.hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0.3rem 0 0.1rem;
+}
+.hero__heroes-wrap {
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  will-change: transform;
+}
+.hero__heroes {
+  position: relative;
+  z-index: 2;
+  height: clamp(290px, 43vh, 512px);
+  width: auto;
+  filter: drop-shadow(0 26px 20px rgba(16, 19, 26, 0.42));
+}
+.hero__shadow {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 40px;
+  background: radial-gradient(ellipse, rgba(6, 18, 38, 0.55) 0%, transparent 72%);
+  filter: blur(3px);
+  z-index: 1;
+}
+.hero__nameplate {
+  font-family: var(--font-comic);
+  font-size: clamp(1.8rem, 5.4vw, 3.2rem);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  transform: rotate(-1.5deg);
+}
+.hero__nameplate span {
+  color: var(--yellow);
+  margin: 0 0.12em;
+  -webkit-text-stroke: 2px var(--ink);
+}
+.hero__tagline {
+  max-width: 26ch;
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+  line-height: 1.35;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.hero__scroll {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-comic);
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.hero__arrow {
+  width: 16px;
+  height: 16px;
+  border-right: 5px solid #fff;
+  border-bottom: 5px solid #fff;
+  transform: rotate(45deg);
+}
+
+/* ---------- CONTADOR ---------- */
+.counter__title {
+  color: var(--white);
+  margin-bottom: clamp(2rem, 5vw, 3.2rem);
+}
+.counter__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.counter__tile {
+  display: grid;
+  gap: 0.15rem;
+  padding: clamp(1.3rem, 3vw, 2rem) clamp(1.6rem, 4vw, 2.8rem);
+  min-width: 158px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.65);
+  transform: rotate(-1.2deg);
+}
+.counter__tile:nth-child(2) {
+  transform: rotate(1.4deg);
+}
+.counter__num {
+  font-family: var(--font-comic);
+  font-size: clamp(2.6rem, 6.5vw, 4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.counter__tile--red .counter__num {
+  color: var(--red);
+}
+.counter__tile--blue .counter__num {
+  color: var(--blue);
+}
+.counter__tile--green .counter__num {
+  color: var(--green);
+}
+.counter__label {
+  font-family: var(--font-comic);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.counter__caption {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  color: var(--white);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+}
+
+/* ---------- HISTORIA / MISIONES ---------- */
+.story__title {
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.story__list {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 6rem);
+}
+.mission {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.mission--reverse .mission__media {
+  order: 2;
+}
+.mission__media {
+  position: relative;
+  max-width: 340px;
+  width: 100%;
+  justify-self: center;
+}
+.mission__burst {
+  position: absolute;
+  top: -22px;
+  right: -16px;
+  width: clamp(94px, 17vw, 132px);
+  font-size: clamp(0.78rem, 1.9vw, 1rem);
+  line-height: 0.95;
+  z-index: 4;
+  box-shadow: 0 10px 16px -8px rgba(16, 19, 26, 0.5);
+}
+.mission__panel {
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+.mission__badge {
+  display: inline-grid;
+  place-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-comic);
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+}
+.mission__title {
+  font-family: var(--font-comic);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.8rem;
+}
+.mission__text {
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* ---------- GALERÍA ---------- */
+.gallery {
+  background-color: var(--blue);
+}
+.gallery__title {
+  color: var(--white);
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+/* ---------- FOTO (marco 9:16) ---------- */
+.photo {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  margin: 0;
+  cursor: default;
+}
+.photo__img {
+  position: absolute;
+  top: -8%;
+  left: 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  will-change: transform;
+}
+.photo__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 40%,
+      rgba(16, 19, 26, 0.14) 0 18%,
+      transparent 22%);
+  background-size: 34px 34px;
+}
+.photo__ph-hint {
+  font-family: var(--font-comic);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.9rem;
+}
+.photo__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-comic);
+  letter-spacing: 0.03em;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+/* ---------- CARTA ---------- */
+.letter {
+  display: grid;
+  place-items: center;
+}
+.letter__card {
+  max-width: 660px;
+  padding: clamp(2rem, 5vw, 3.6rem);
+  text-align: left;
+}
+.letter__tab {
+  display: inline-block;
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--red);
+  border: 2.5px solid var(--ink);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.4rem;
+  transform: rotate(-1deg);
+}
+.letter__open {
+  font-family: var(--font-comic);
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 1.2rem;
+}
+.letter__p {
+  color: var(--ink-soft);
+  margin-bottom: 1.1rem;
+  font-size: clamp(1.02rem, 2.2vw, 1.2rem);
+}
+.letter__close {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  margin: 1.4rem 0 1.8rem;
+}
+.letter__sign {
+  display: grid;
+  gap: 0.2rem;
+}
+.letter__signoff {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.letter__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-comic);
+  font-size: 1.8rem;
+  color: var(--ink);
+}
+
+/* ---------- CIERRE ---------- */
+.finale {
+  display: grid;
+  place-items: center;
+  min-height: 88svh;
+  text-align: center;
+  overflow: hidden;
+}
+.finale__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.6rem, 4vw, 2.6rem);
+  max-width: 640px;
+}
+.finale__confetti {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.finale__title {
+  color: var(--yellow);
+  font-size: clamp(3rem, 13vw, 7rem);
+}
+.finale__credits {
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  text-align: center;
+}
+.finale__credits-tag {
+  display: inline-block;
+  font-family: var(--font-comic);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+}
+.finale__credits p {
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+}
+.finale__team {
+  margin-top: 1rem;
+  font-family: var(--font-comic);
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 760px) {
+  .mission,
+  .mission--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .mission--reverse .mission__media {
+    order: 0;
+  }
+  .mission__panel {
+    text-align: center;
+  }
+  .mission__text {
+    margin-inline: auto;
+  }
+}

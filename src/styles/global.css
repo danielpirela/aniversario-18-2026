@@ -1,0 +1,438 @@
+/* ============================================================
+   LEGO × MARVEL — DESIGN SYSTEM
+   Portada de cómic #1 construida en ladrillos.
+============================================================ */
+:root {
+  /* --- Ladrillos primarios --- */
+  --red: #e3000b;        /* Marvel / energía */
+  --red-side: #a80009;   /* cara lateral del ladrillo rojo */
+  --yellow: #ffcf00;     /* studs / alegría LEGO */
+  --yellow-side: #d19f00;
+  --blue: #0055bf;       /* heroico / profundidad */
+  --blue-side: #003c86;
+  --green: #237841;      /* Toddy / vida */
+  --green-side: #17532d;
+
+  --ink: #10131a;        /* contorno negro de cómic */
+  --ink-soft: #2a2f3a;
+  --paper: #fdf6e6;      /* papel de cómic cálido */
+  --paper-dot: #efe3c6;  /* punto de halftone sobre papel */
+  --white: #ffffff;
+  --sky: #2aa3e8;        /* cielo de viñeta */
+
+  --font-comic: "Bangers", system-ui, sans-serif;   /* display */
+  --font-brick: "Poppins", system-ui, sans-serif;   /* UI + cuerpo */
+
+  /* sombra proyectada real (offset + blur), se combina con la cara lateral */
+  --cast: 0 18px 24px -12px rgba(16, 19, 26, 0.55);
+  --cast-sm: 0 10px 16px -8px rgba(16, 19, 26, 0.5);
+
+  --stud: 42px;          /* paso de la grilla de studs */
+  --maxw: 1180px;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* rebote de encastre */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-brick);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* halftone Ben-Day global muy sutil sobre el papel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--paper-dot) 1.4px, transparent 1.6px);
+  background-size: 12px 12px;
+  opacity: 0.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* scrollbar con la paleta */
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-dot);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border: 3px solid var(--paper-dot);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red-side);
+}
+
+/* foco accesible con la paleta */
+:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   TIPOGRAFÍA
+============================================================ */
+.comic-display {
+  font-family: var(--font-comic);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  /* contorno de tinta de cómic (sin degradado) */
+  -webkit-text-stroke: 2.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 rgba(16, 19, 26, 0.18);
+}
+
+.section-title {
+  font-family: var(--font-comic);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  font-size: clamp(2.6rem, 7vw, 5rem);
+}
+
+/* ============================================================
+   LADRILLO — profundidad real (cara lateral + studs + sombra)
+============================================================ */
+.brick {
+  --brick: var(--red);
+  --brick-side: var(--red-side);
+  position: relative;
+  margin-top: 11px; /* espacio para los studs que sobresalen */
+  border-radius: 8px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  color: var(--white);
+  /* cara con brillo de plástico (arriba claro -> base -> lateral) */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    var(--brick) 24%,
+    var(--brick) 64%,
+    var(--brick-side) 100%
+  );
+  /* grosor lateral real + sombra proyectada (offset + blur) */
+  box-shadow:
+    0 7px 0 var(--brick-side),
+    0 18px 24px -10px rgba(16, 19, 26, 0.55);
+}
+/* fila de studs cilíndricos sobre el borde superior */
+.brick::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: -9px;
+  height: 17px;
+  background-image: radial-gradient(
+    ellipse 11px 8px at 50% 42%,
+    rgba(255, 255, 255, 0.6) 0%,
+    var(--brick) 50%,
+    var(--brick-side) 82%,
+    transparent 88%
+  );
+  background-size: 30px 17px;
+  background-repeat: repeat-x;
+  background-position: center top;
+  pointer-events: none;
+}
+.brick--yellow {
+  --brick: var(--yellow);
+  --brick-side: var(--yellow-side);
+  color: var(--ink);
+}
+.brick--blue {
+  --brick: var(--blue);
+  --brick-side: var(--blue-side);
+}
+.brick--green {
+  --brick: var(--green);
+  --brick-side: var(--green-side);
+}
+
+/* ============================================================
+   BASEPLATE — grilla de studs para fondos de sección
+============================================================ */
+.baseplate {
+  position: relative;
+  --tint: rgba(4, 42, 108, 0.62);
+  background-color: var(--blue);
+  /* muro LEGO real (foto de Unsplash) en repeat + tinte de color por sección */
+  background-image: linear-gradient(var(--tint), var(--tint)), url("/fotos/lego-wall.jpg");
+  background-size: 100% 100%, 440px 440px;
+  background-repeat: no-repeat, repeat;
+  /* viñeta interior: da profundidad */
+  box-shadow: inset 0 0 clamp(70px, 13vw, 200px) rgba(0, 0, 0, 0.34);
+}
+.baseplate--red {
+  --tint: rgba(140, 4, 10, 0.6);
+  background-color: var(--red);
+}
+.baseplate--yellow {
+  --tint: rgba(120, 86, 0, 0.5);
+  background-color: var(--yellow);
+}
+.baseplate--sky {
+  --tint: rgba(18, 104, 176, 0.55);
+  background-color: var(--sky);
+}
+
+/* ============================================================
+   VIÑETA DE CÓMIC — marco negro grueso
+============================================================ */
+.panel {
+  position: relative;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: var(--cast);
+  overflow: hidden;
+}
+
+/* ráfaga / burst de acción (POW!) */
+.burst {
+  font-family: var(--font-comic);
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  display: inline-grid;
+  place-content: center;
+  text-align: center;
+  aspect-ratio: 1;
+  padding: 1.4em;
+  /* estrella de explosión */
+  clip-path: polygon(
+    50% 0%, 63% 20%, 86% 12%, 78% 35%, 100% 45%,
+    80% 58%, 92% 82%, 66% 74%, 55% 100%, 44% 74%,
+    18% 84%, 26% 58%, 3% 48%, 26% 36%, 14% 12%, 38% 20%
+  );
+}
+
+/* ============================================================
+   BOTÓN / PLACA DE LADRILLO (reutilizable, con estados)
+============================================================ */
+.tile {
+  font-family: var(--font-brick);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--red);
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  padding: 0.7rem 1.3rem;
+  box-shadow: inset 0 -7px 0 var(--red-side), var(--cast-sm);
+  cursor: pointer;
+  transition: transform 0.12s var(--ease-pop), box-shadow 0.12s ease;
+}
+.tile:hover {
+  transform: translateY(-2px);
+}
+.tile:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 -2px 0 var(--red-side), 0 4px 8px -6px rgba(16, 19, 26, 0.5);
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+============================================================ */
+.section {
+  position: relative;
+  padding: clamp(4rem, 10vw, 8rem) 1.5rem;
+}
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+.center {
+  text-align: center;
+}
+
+/* ============================================================
+   PROGRESO DE SCROLL (barra de studs)
+============================================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  transform-origin: 0%;
+  background: var(--yellow);
+  border-bottom: 2.5px solid var(--ink);
+  z-index: 120;
+}
+
+/* ============================================================
+   INTRO CINEMATOGRÁFICA (estilo Marvel: negro + blanco)
+============================================================ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  will-change: transform;
+}
+.intro__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 44%, transparent 38%, rgba(0, 0, 0, 0.85) 100%);
+}
+.intro__grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.intro__flash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.intro__word {
+  position: absolute;
+  font-family: var(--font-comic);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: clamp(2rem, 8vw, 4.4rem);
+  will-change: opacity, transform, filter;
+}
+.intro__title-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+.intro__title {
+  font-family: var(--font-comic);
+  color: #fff;
+  text-transform: uppercase;
+  font-size: clamp(2.8rem, 11vw, 6.6rem);
+  line-height: 1;
+  text-shadow: 0 6px 30px rgba(255, 255, 255, 0.15);
+}
+.intro__bar {
+  width: clamp(130px, 32vw, 340px);
+  height: 5px;
+  background: var(--red);
+  border-radius: 2px;
+}
+.intro__sub {
+  font-family: var(--font-brick);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* ============================================================
+   LOADING (réplica del mecanismo de spiderman-brand-new-day:
+   silueta que se rellena + porcentaje + salida deslizada)
+============================================================ */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: var(--red);
+  overflow: hidden;
+  will-change: transform;
+}
+.loading__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 42%, transparent 45%, rgba(90, 0, 4, 0.55) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1.4px, transparent 1.6px);
+  background-size: 100% 100%, 13px 13px;
+}
+.loading__rope {
+  position: absolute;
+  top: -12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 130vh;
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.15));
+}
+.loading__climber {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: clamp(170px, 30vw, 260px);
+  z-index: 2;
+  filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.45));
+}
+.loading__climber svg,
+.loading__climber-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.loading__bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2.2rem) clamp(1.2rem, 4vw, 2.4rem);
+  font-family: var(--font-comic);
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 0.86;
+  font-size: clamp(2rem, 9vw, 7rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto;
+  }
+}

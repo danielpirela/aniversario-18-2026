@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "createdAt": "2026-08-18T14:29:53.427Z",
+        "reason": "Claude: LEGO brick-snap is domain-appropriate motion; the design language is pieces clicking into place, used only on .tile press overshoot"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-08-18T14:29:53.457Z",
+        "reason": "Claude: one-sided colored inset shadow (inset 0 -Npx 0 side) is the 3D bottom face of every LEGO brick/tile/plate, the material language, not a decorative accent border"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/sections.css"
+        ],
+        "createdAt": "2026-08-18T14:29:53.484Z",
+        "reason": "Claude: .hero__arrow is a CSS chevron (two rotated borders form the arrowhead) and brick bottom-edges are the LEGO material; no accent-stripe cards exist in this theme"
+      }
+    ]
+  }
+}
